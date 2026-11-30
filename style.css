@@ -32,13 +32,70 @@ p {
     position: relative;
     width: 100px;
     height: auto;
-    border: 1px solid #ccc;
+    border: 1px transparent solid;
 }
 
 .exact-image {
     position: absolute;
-    bottom: 160px;
+    bottom: 80px;
     left: 490px;
     width: 300px;
     height: auto;
+}
+
+.container-text {
+    position: relative;
+    width: 50px;
+    height: auto;
+}
+
+.exact-text {
+    position: absolute;
+    color: #ff6cd0;
+    top: 350px;
+    right: 250px;
+    width: auto;
+    padding: 3px 2px;
+    background: rgba(156, 90, 59, 0.3);
+    border-radius: 8px;
+}
+
+@media (max-width: 62%) {
+    .exact-image {
+        position: static;
+        display: block;
+        margin: 20px auto;
+    }
+}
+
+.bitton {
+    background-color: rgb(157, 255, 0);
+    height: 20px;
+    width: 80px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.text-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltiptext {
+    visibility: hidden;
+    width: 125px;
+    background-color: #2d0346;
+    color: #80FF03;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 2px;
+    position: absolute;
+    top: 105%;
+    left: 50%;
+    margin-left: -62.5px;
+}
+
+.text-tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
 }
