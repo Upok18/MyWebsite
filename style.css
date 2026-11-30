@@ -27,3 +27,17 @@ p {
     font-size: 18px;
     color: #ff6cd0;
 }
+
+.container {
+    position: relative;
+    width: 100px;
+    height: auto;
+    border: 1pz solid #ccc;
+}
+
+.exact-image {
+    position: absolute;
+    bottom: 160px;
+    left: 490px;
+    width: 100px;
+}
