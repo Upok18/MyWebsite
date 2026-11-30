@@ -32,7 +32,7 @@ p {
     position: relative;
     width: 100px;
     height: auto;
-    border: 1pz solid #ccc;
+    border: 1px solid #ccc;
 }
 
 .exact-image {
@@ -40,4 +40,5 @@ p {
     bottom: 160px;
     left: 490px;
     width: 100px;
+    height: auto;
 }
