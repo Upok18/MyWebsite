@@ -60,6 +60,25 @@ p {
     border-radius: 8px;
 }
 
+.container-text2 {
+    position: relative;
+    width: 50px;
+    height: auto;
+}
+
+.exact-text2 {
+    opacity: 0.5;
+    display: block;
+    position: absolute;
+    color: #ff6cd0;
+    top: 200px;
+    right: 450px;
+    width: auto;
+    padding: 3px 2px;
+    background: rgba(156, 90, 59, 0.3);
+    border-radius: 8px;
+}
+
 @media (max-width: 62%) {
     .exact-image {
         position: static;
