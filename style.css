@@ -119,18 +119,65 @@ p {
     opacity: 1;
 }
 
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
 .exact-link {
     display: inline-block;
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #80FF03;
-    color: #2A311B;
+    padding: 10px 25px;
+    background-color: #171717;
+    color: white;
+    border: 2px solid #80FF03;
     text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.8s, color 0.8s ease-in;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.8s ease-in;
 }
 
 .exact-link:hover {
     background-color: #7f00fc;
+    border-color: #7f00fc;
+    box-shadow: 0 0 20px #80FF03;
     color: white;
+    transition: all 0.8s ease-in;
+}
+
+#musicButton {
+    background-color: #171717;
+    color: white;
+    border: 2px solid #80FF03;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.8s ease;
+}
+
+#musicButton:hover {
+    background: #80FF03;
+    color: #171717;
+    box-shadow: 0 0 30px #7f00fc;
+    transform: scale(1.05);
+}
+
+#musicButton.playing {
+    background: #171717;
+    border: 2px solid #ed3a3a;
+}
+
+#musicButton.playing:hover {
+    background: #ed3a3a;
+   box-shadow: 0 0 25px #12c5c5;
+   transform: scale(1.05);
+}
+
+#musicButton:active {
+    transform: scale(0.95);
 }
