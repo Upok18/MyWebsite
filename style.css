@@ -145,6 +145,31 @@ p {
     border-color: #7f00fc;
     box-shadow: 0 0 20px #80FF03;
     color: white;
+    cursor: pointer;
+    transition: all 0.8s ease-in;
+}
+
+.qr {
+    display: inline-block;
+    padding: 10px 25px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    background-color: #171717;
+    color: #ffff;
+    border: 2px solid #80FF03;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.5s ease-in;
+    text-decoration: none;
+}
+
+.qr:hover {
+    background-color: #FFB000;
+    border-color: #FFB000;
+    box-shadow: 0 0 20px #80FF03;
+    color: #2A311B;
     transition: all 0.8s ease-in;
 }
 
