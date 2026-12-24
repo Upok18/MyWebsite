@@ -1,7 +1,7 @@
 const music = document.getElementById("bgMusic");
 const button = document.getElementById("musicButton");
 
-music.volume = 0.02;
+music.volume = 0.10;
 
 button.addEventListener("click", async () => {
     try {
