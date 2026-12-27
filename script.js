@@ -62,6 +62,7 @@ function formatTimeAgo(date) {
     }
 }
 
+
 let lastUpdatedDate = null;
 
 async function updateLastUpdated() {
@@ -70,19 +71,20 @@ async function updateLastUpdated() {
 
     try {
         const response = await fetch(
-            "https://api.github.com/repos/Upok18/MyWebsite/commits?per_page=1"
+            "https://github.com/Upok18/MyWebsite/commits/main.atom"
         );
 
-        if (!response.ok) {
-            const errorDetails = await response.text();
-            throw new Error(`${response.status}: ${errorDetails}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-        const commits = await response.json();
+        const xml = await response.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xml, "application/xml");
 
-        if (!commits.length) throw new Error("No commits found");
+        const published = doc.querySelector("entry published");
 
-        lastUpdatedDate = new Date(commits[0].commit.committer.date);
+        if (!published) throw new Error("No commits found");
+
+        lastUpdatedDate = new Date(published.textContent);
 
         el.dateTime = lastUpdatedDate.toISOString();
         el.title = lastUpdatedDate.toLocaleString();
