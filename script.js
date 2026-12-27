@@ -41,38 +41,55 @@ memePopup.addEventListener("click", (event) => {
 // Update the last updated date
 function formatTimeAgo(date) {
     const diffSeconds = Math.round((Date.now() - date.getTime()) / 1000);
+
     const rtf = new Intl.RelativeTimeFormat(navigator.language || "en", {
-      numeric: "auto",
+        numeric: "auto",
     });
 
     const units = [
-      ["year", 31536000],
-      ["month", 2592000],
-      ["day", 86400],
-      ["hour", 3600],
-      ["minute", 60],
-      ["second", 1],
+        ["year", 31536000],
+        ["month", 2592000],
+        ["day", 86400],
+        ["hour", 3600],
+        ["minute", 60],
+        ["second", 1],
     ];
 
     for (const [unit, secondsInUnit] of units) {
-      if (Math.abs(diffSeconds) >= secondsInUnit || unit === "second") {
-        return rtf.format(Math.trunc(diffSeconds / secondsInUnit), unit);
-      }
+        if (Math.abs(diffSeconds) >= secondsInUnit || unit === "second") {
+            return rtf.format(Math.trunc(diffSeconds / secondsInUnit), unit);
+        }
     }
-  }
+}
 
-  console.log("update Function Running!")
-  function updateLastUpdatedBadge() {
+async function updateLastUpdated() {
     const el = document.getElementById("last-updated");
     if (!el) return;
 
-    const rawDate = el.getAttribute("datetime") || document.lastModified;
-    const updatedAt = new Date(rawDate);
-    if (Number.isNaN(updatedAt.getTime())) return;
+    try {
+        const response = await fetch(
+            "https://api.github.com/repos/Upok18/MyWebsite/commits?per_page=1"
+        );
 
-    el.textContent = formatTimeAgo(updatedAt);
-    el.title = updatedAt.toLocaleString();
-  }
+        if (!response.ok) throw new Error("GitHub API error");
 
-  updateLastUpdatedBadge();
-  setInterval(updateLastUpdatedBadge, 60_000);
+        const commits = await response.json();
+
+        if (!commits.length) throw new Error("No commits found");
+
+        const updatedAt = new Date(commits[0].commit.committer.date);
+
+        el.dateTime = updatedAt.toISOString();
+        el.textContent = formatTimeAgo(updatedAt);
+        el.title = updatedAt.toLocaleString();
+
+    } catch (error) {
+        console.error("Could not fetch update date:", error);
+        el.textContent = "Unavailable";
+    }
+}
+
+console.log("Updater function running!");
+
+updateLastUpdated();
+setInterval(updateLastUpdated, 60000);
