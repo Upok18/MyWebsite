@@ -63,6 +63,7 @@ function formatTimeAgo(date) {
 }
 
 
+
 let lastUpdatedDate = null;
 
 async function updateLastUpdated() {
@@ -70,21 +71,19 @@ async function updateLastUpdated() {
     if (!el) return;
 
     try {
-        const response = await fetch(
-            "https://github.com/Upok18/MyWebsite/commits/main.atom"
-        );
+        const response = await fetch("./last-updated.json", {
+            cache: "no-store"
+        });
 
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) throw new Error("Could not load date");
 
-        const xml = await response.text();
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(xml, "application/xml");
+        const data = await response.json();
 
-        const published = doc.querySelector("entry published");
+        lastUpdatedDate = new Date(data.updatedAt);
 
-        if (!published) throw new Error("No commits found");
-
-        lastUpdatedDate = new Date(published.textContent);
+        if (Number.isNaN(lastUpdatedDate.getTime())) {
+            throw new Error("Invalid date");
+        }
 
         el.dateTime = lastUpdatedDate.toISOString();
         el.title = lastUpdatedDate.toLocaleString();
