@@ -62,6 +62,8 @@ function formatTimeAgo(date) {
     }
 }
 
+let lastUpdatedDate = null;
+
 async function updateLastUpdated() {
     const el = document.getElementById("last-updated");
     if (!el) return;
@@ -71,17 +73,21 @@ async function updateLastUpdated() {
             "https://api.github.com/repos/Upok18/MyWebsite/commits?per_page=1"
         );
 
-        if (!response.ok) throw new Error("GitHub API error");
+        if (!response.ok) {
+            const errorDetails = await response.text();
+            throw new Error(`${response.status}: ${errorDetails}`);
+        }
 
         const commits = await response.json();
 
         if (!commits.length) throw new Error("No commits found");
 
-        const updatedAt = new Date(commits[0].commit.committer.date);
+        lastUpdatedDate = new Date(commits[0].commit.committer.date);
 
-        el.dateTime = updatedAt.toISOString();
-        el.textContent = formatTimeAgo(updatedAt);
-        el.title = updatedAt.toLocaleString();
+        el.dateTime = lastUpdatedDate.toISOString();
+        el.title = lastUpdatedDate.toLocaleString();
+
+        refreshRelativeTime();
 
     } catch (error) {
         console.error("Could not fetch update date:", error);
@@ -89,7 +95,12 @@ async function updateLastUpdated() {
     }
 }
 
-console.log("Updater function running!");
+function refreshRelativeTime() {
+    const el = document.getElementById("last-updated");
+    if (!el || !lastUpdatedDate) return;
+
+    el.textContent = formatTimeAgo(lastUpdatedDate);
+}
 
 updateLastUpdated();
-setInterval(updateLastUpdated, 60000);
+setInterval(refreshRelativeTime, 60000);
