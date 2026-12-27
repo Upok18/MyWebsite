@@ -241,3 +241,27 @@ p {
     cursor: pointer;
     font-size: 18px;
 }
+
+#last-updated {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 14px;
+  color: #bbff00;
+  /* background: #000000;
+  border-radius: 999px; */
+  text-decoration: wavy;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.update {
+    position: relative;
+    padding: 10px 20px;
+    font-family: consolas, monospace;
+    font-size: 14px;
+    bottom: -340px;
+    left: -730px;
+    color: #03ffff;
+    background-color: #171717;
+    border-radius: 50px;
+}
