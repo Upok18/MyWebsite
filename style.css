@@ -255,13 +255,55 @@ p {
 }
 
 .update {
-    position: relative;
+    position: fixed;
     padding: 10px 20px;
     font-family: consolas, monospace;
     font-size: 14px;
     bottom: -340px;
-    left: -730px;
+    left: -42%;
     color: #03ffff;
     background-color: #171717;
     border-radius: 50px;
 }
+
+/* for phones landscape and portrait */
+@media (min-aspect-ratio: 16/9) {
+    .update {
+        bottom: 15px;
+        left: 15px;
+    }
+}
+
+@media (max-aspect-ratio: 9/16) {
+    .update {
+        bottom: 10px;
+        left: 10px;
+    }
+}
+
+/* @media (max-width: 768px) {
+    .update {
+        bottom: -300px;
+        left: -33%;
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+}
+
+/* @media (min-width: 769px) and (max-width: 900px) and (max-height: 1600px) {
+    .update {
+        top: -96%;
+        left: -33%;
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+} */
+
+/* @media (min-width: 900px) and (min-height: 1600px) {
+    .update {
+        bottom: 10%;
+        left: -33%;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+} */
